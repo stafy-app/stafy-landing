@@ -73,7 +73,7 @@ export function MacWindow({ children, ...bar }: BarProps & { children: ReactNode
   return (
     <div className="@container w-full overflow-hidden rounded-[14px] border border-line bg-white shadow-lg">
       <BrowserBar {...bar} />
-      <div className="bg-base-200 p-2.5 @xl:p-3.5">{children}</div>
+      <div className="bg-[#f5f6f8] p-2.5 @xl:p-3.5">{children}</div>
     </div>
   )
 }
@@ -126,9 +126,9 @@ export function IPhone({ children, cropped = false, className = '' }: { children
           cropped ? 'rounded-t-[2.9rem] pb-0' : 'rounded-[2.9rem]'
         }`}
       >
-        <div className={`relative flex flex-col overflow-hidden bg-base-200 ${cropped ? 'rounded-t-[2.4rem]' : 'aspect-[9/19.3] rounded-[2.4rem]'}`}>
+        <div className={`relative flex flex-col overflow-hidden bg-[#f5f6f8] ${cropped ? 'rounded-t-[2.4rem]' : 'aspect-[9/19.3] rounded-[2.4rem]'}`}>
           <i className="absolute left-1/2 top-[8px] z-10 h-[25px] w-[84px] -translate-x-1/2 rounded-full bg-black" />
-          <div className="flex h-[38px] flex-none items-center justify-between bg-white px-6 pt-1 text-ink">
+          <div className="flex h-[38px] flex-none items-center justify-between bg-[#f5f6f8] px-6 pt-1 text-ink">
             <b className="text-[11.5px] font-semibold tracking-[-.01em]">9:41</b>
             <span className="flex items-center gap-[5px]">
               <Cellular />

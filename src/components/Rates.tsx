@@ -16,6 +16,7 @@ export default function Rates() {
         <SectionHead flush k="De ce nu un pontaj obișnuit" title="Aplicațiile clasice sunt gândite pentru birouri.">
           <p>Program fix, un singur tarif orar, opt ore pe zi. La voi nu arată așa: un instructor predă patru tipuri de activitate, la patru tarife, în ore care se schimbă săptămânal.</p>
           <p>În Stafy îți definești singur tipurile de activitate (curs, demo, recuperare, tabără sau orice altceva aveți) și tariful fiecărui instructor pe fiecare dintre ele. Tariful se fixează în momentul pontajului, așa că o scumpire de azi nu schimbă luna trecută.</p>
+          <p>Vrei să vezi cum se adună? Încearcă <a className="font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary" href="/calculator-plata-ore">calculatorul de plată pe oră</a> sau citește <a className="font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary" href="/stafy-vs-excel">cum stă Stafy față de Excel</a>.</p>
         </SectionHead>
 
         <div className={`${panel} rv p-[30px]`} data-rates>

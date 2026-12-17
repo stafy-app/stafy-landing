@@ -1,0 +1,116 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav";
+import Faq from "../components/Faq";
+import FinalCta from "../components/FinalCta";
+import Footer from "../components/Footer";
+import ContactDrawer from "../components/ContactDrawer";
+import ContactTab from "../components/ContactTab";
+import ReportModal from "../components/ReportModal";
+import { Halo, SectionHead, btnPrimary, btnQuiet, panel, section, sectionAlt, wrap } from "../components/ui";
+import { REGISTER_URL } from "../config";
+
+const rows = [
+	["Cine introduce orele", "De obicei managerul, din caiet sau din mesaje", "Fiecare instructor, din telefon, cu cronometru sau manual"],
+	["Tarife diferite", "Coloane și formule făcute de mână, pe fiecare om", "Tarif pe om și pe activitate, fixat în momentul pontajului"],
+	["Calculul", "Formule care se pot suprascrie sau strica fără să observi", "Se calculează singur din orele pontate"],
+	["Corecturi", "Se suprascrie celula, fără urmă", "Marcaje „Modificat de …” și „Tarif modificat”, plus jurnal de audit"],
+	["Raportul lunar", "Îl formatezi și îl exporți tu", "PDF generat din datele lunii"],
+	["Ce vede instructorul", "Nimic, până nu îi trimiți tabelul", "Își vede orele și istoricul oricând"],
+	["Flexibilitate", "Poți construi orice", "Doar pontaj și plată pe oră, dar făcute pentru asta"],
+	["Cost", "Gratuit sau inclus în Office", "Gratuit în perioada de testare"],
+];
+const faq = [
+	["Pot folosi Excel pentru pontajul angajaților?", "Da, mai ales pentru o echipă mică și un singur tarif. Problemele apar când cresc numărul de oameni, de activități și de tarife, pentru că fiecare corectură se face de mână."],
+	["Când merită să trec de la Excel la o aplicație de pontaj?", "De obicei când calculul lunar îți ia ore, când ai tarife diferite pe activitate sau când te întrebi cum a ajuns o sumă la rezultatul de pe hârtie."],
+	["Pot importa tabelul meu din Excel în Stafy?", "Nu există import din Excel. Definești o dată activitățile și tarifele, apoi instructorii își pontează orele direct în aplicație."],
+	["Ce se întâmplă cu orele pe care le am deja în Excel?", "Rămân în fișierul tău. Stafy pornește de la luna în care începi să pontezi, iar rapoartele din Excel le păstrezi cum sunt."],
+];
+const faqJsonLd = JSON.stringify({
+	"@context": "https://schema.org",
+	"@type": "FAQPage",
+	mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+});
+const th = "px-4 py-3 text-left text-[12px] font-semibold uppercase tracking-[.1em]";
+const td = "px-4 py-3.5 align-top text-[15px] leading-[1.5]";
+---
+
+<Layout
+	image="/og/stafy-vs-excel.png"
+	title="Stafy vs Excel: pontaj și plată pe oră | Stafy"
+	description="Excel sau o aplicație de pontaj? Comparație simplă pentru școli și centre cu instructori: tarife, erori, corecturi și rapoarte lunare."
+>
+	<Nav home={false} client:load />
+	<section class={`${section} !pt-[clamp(48px,6vw,84px)] !pb-[clamp(32px,4vw,56px)]`}>
+		<Halo tone="a" par={0.14} className="-right-36 -top-60" />
+		<div class={wrap}>
+			<div class="rv max-w-[780px]">
+				<h1 class="mb-6 text-balance text-[length:clamp(34px,5vw,58px)] font-bold leading-[1.05] tracking-[-.035em]">
+					Stafy sau <em class="not-italic text-primary">Excel</em> pentru pontaj și plată pe oră?
+				</h1>
+				<p class="text-pretty text-[length:clamp(17px,1.7vw,20.5px)] leading-[1.6] text-ink-soft">
+					Excel funcționează, până când echipa crește. Iată, pe rând, ce se schimbă când treci la o aplicație făcută pentru pontaj pe oră.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class={`${section} !pt-0`}>
+		<div class={`${wrap} max-w-[1080px]`}>
+			<ul class="rv space-y-3 min-[641px]:hidden">
+				{rows.map(([what, excel, stafy]) => (
+					<li class={`${panel} p-4`}>
+						<h3 class="mb-2.5 text-[16px] font-semibold text-ink">{what}</h3>
+						<p class="mb-1.5 text-[15px] leading-[1.5] text-ink-soft"><span class="mr-1.5 text-[11px] font-semibold uppercase tracking-[.1em] text-ink-muted">Excel</span>{excel}</p>
+						<p class="text-[15px] leading-[1.5] text-ink"><span class="mr-1.5 text-[11px] font-semibold uppercase tracking-[.1em] text-primary">Stafy</span>{stafy}</p>
+					</li>
+				))}
+			</ul>
+			<div class={`${panel} rv overflow-x-auto max-[640px]:hidden`}>
+				<table class="w-full border-collapse">
+					<thead>
+						<tr class="border-b border-line bg-ink/[.025]">
+							<th class={`${th} text-ink-muted`}></th>
+							<th class={`${th} text-ink-muted`}>Excel</th>
+							<th class={`${th} text-primary`}>Stafy</th>
+						</tr>
+					</thead>
+					<tbody>
+						{rows.map(([what, excel, stafy]) => (
+							<tr class="border-b border-line-soft last:border-0">
+								<td class={`${td} font-semibold text-ink`}>{what}</td>
+								<td class={`${td} text-ink-soft`}>{excel}</td>
+								<td class={`${td} text-ink`}>{stafy}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</section>
+
+	<section class={sectionAlt}>
+		<div class={`${wrap} grid grid-cols-2 gap-[clamp(28px,4vw,60px)] max-[900px]:grid-cols-1`}>
+			<SectionHead flush k="Când ajunge Excel" title="Pentru o echipă mică, nu ai nevoie de nimic în plus.">
+				<p>Dacă plătești două sau trei persoane, toate la același tarif, un tabel e suficient. Nu are rost să schimbi ceva ce merge.</p>
+				<p>Dacă vrei doar să calculezi o lună, încearcă <a class="font-semibold text-primary underline underline-offset-4" href="/calculator-plata-ore">calculatorul de plată pe oră</a>.</p>
+			</SectionHead>
+			<SectionHead flush k="Când nu mai ajunge" title="Mai mulți oameni, mai multe tarife, mai multe corecturi.">
+				<p>Când fiecare instructor are tarife diferite pe activitate și orele vin din mai multe locuri, calculul devine lung și fragil. O formulă ruptă sau o oră trecută greșit se vede abia când cineva întreabă de ce suma e alta.</p>
+				<p>Stafy este făcut pentru <a class="font-semibold text-primary underline underline-offset-4" href="/after-school">after-school</a>, <a class="font-semibold text-primary underline underline-offset-4" href="/cluburi-sportive">cluburi sportive</a>, <a class="font-semibold text-primary underline underline-offset-4" href="/scoli-de-dans">școli de dans</a>, <a class="font-semibold text-primary underline underline-offset-4" href="/meditatori">meditatori</a> și orice școală unde oamenii sunt plătiți pe oră.</p>
+				<div class="flex flex-wrap gap-3 pt-2">
+					<a class={`${btnPrimary} btn-lg`} href={REGISTER_URL}>Creează un cont</a>
+					<button class={`${btnQuiet} btn-lg`} data-open-report>Vezi cum arată un raport</button>
+				</div>
+			</SectionHead>
+		</div>
+	</section>
+
+	<Faq items={faq} />
+	<script type="application/ld+json" set:html={faqJsonLd} is:inline></script>
+	<FinalCta client:visible />
+	<Footer />
+	<ReportModal />
+	<ContactDrawer client:idle />
+	<ContactTab />
+</Layout>

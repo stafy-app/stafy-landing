@@ -1,0 +1,126 @@
+---
+import type { GetStaticPaths } from "astro";
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav";
+import Hero from "../components/Hero";
+import HeroApp from "../components/HeroApp";
+import Steps from "../components/Steps";
+import Features from "../components/Features";
+import Faq from "../components/Faq";
+import FinalCta from "../components/FinalCta";
+import Footer from "../components/Footer";
+import ReportModal from "../components/ReportModal";
+import ContactDrawer from "../components/ContactDrawer";
+import ContactTab from "../components/ContactTab";
+import { Halo, SectionHead, panel, section, sectionAlt, wrap } from "../components/ui";
+import { NICHES, RESOURCES } from "../niches";
+
+export const getStaticPaths = (() => NICHES.map((n) => ({ params: { niche: n.slug }, props: { n } }))) satisfies GetStaticPaths;
+
+const { n } = Astro.props;
+const lei = (v: number) => `${v.toLocaleString("ro-RO")} lei`;
+const lines = n.example.map(([name, qty, unit, rate]) => ({ name, qty: `${qty} ${unit === "h" ? "h" : qty === 1 ? "zi" : "zile"}`, rate: `${rate} lei/${unit}`, sum: qty * rate }));
+const total = lines.reduce((t, l) => t + l.sum, 0);
+const others = NICHES.filter((o) => o.slug !== n.slug);
+const faqJsonLd = JSON.stringify({
+	"@context": "https://schema.org",
+	"@type": "FAQPage",
+	mainEntity: n.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+});
+---
+
+<Layout title={n.title} description={n.description} image={`/og/${n.slug}.png`}>
+	<Nav home={false} client:load />
+	<Hero lead={n.lead} note="Același produs pentru orice școală sau club în care oamenii sunt plătiți pe oră." heading={n.h1}>
+		<HeroApp client:idle />
+	</Hero>
+	<section id="problem" class={sectionAlt}>
+		<Halo tone="b" className="-bottom-30 -left-60" />
+		<div class={`${wrap} grid grid-cols-2 items-start gap-[clamp(28px,4vw,60px)] max-[900px]:grid-cols-1`}>
+			<div>
+				<SectionHead flush k={n.label} title={n.painsTitle} />
+				<ul class="mt-8 space-y-6">
+					{n.pains.map(([t, d]) => (
+						<li class="rv">
+							<h3 class="mb-1.5 text-lg font-semibold tracking-[-.015em] text-ink">{t}</h3>
+							<p class="text-[16.5px] leading-[1.62] text-ink-soft">{d}</p>
+						</li>
+					))}
+				</ul>
+			</div>
+			<div class={`${panel} rv p-[30px]`}>
+				<h4 class="mb-5 text-[13px] font-semibold uppercase tracking-[.1em] text-ink-muted">{n.ratesTitle}</h4>
+				{n.rates.map(([name, dur, val]) => (
+					<div class="flex items-baseline gap-2.5 border-t border-ink/[.07] py-3.5 first-of-type:border-t-0 first-of-type:pt-0">
+						<span class="text-[15px] font-semibold text-ink">{name}</span>
+						<span class="text-[12.5px] text-ink-muted">{dur}</span>
+						<span class="ml-auto text-[15px] font-bold tabular-nums text-ink">{val}</span>
+					</div>
+				))}
+				<p class="mt-5 text-[13px] text-ink-muted">Tarifele sunt exemple. Le stabilești tu, pe fiecare om și pe fiecare activitate.</p>
+			</div>
+		</div>
+	</section>
+	<section class={section}>
+		<div class={`${wrap} grid grid-cols-[1.1fr_.9fr] items-start gap-[clamp(28px,4vw,60px)] max-[900px]:grid-cols-1`}>
+			<div class={`${panel} rv p-[clamp(20px,3vw,30px)]`}>
+				<h2 class="mb-5 text-[13px] font-semibold uppercase tracking-[.1em] text-ink-muted">{n.exampleTitle}</h2>
+				<table class="w-full text-[15px]">
+					<thead>
+						<tr class="text-left text-[11px] uppercase tracking-[.1em] text-ink-muted">
+							<th class="pb-3 font-semibold">Activitate</th><th class="pb-3 font-semibold">Cantitate</th><th class="pb-3 font-semibold max-[520px]:hidden">Tarif</th><th class="pb-3 text-right font-semibold">Sumă</th>
+						</tr>
+					</thead>
+					<tbody>
+						{lines.map((l) => (
+							<tr class="border-t border-ink/[.07]">
+								<td class="py-3 pr-3 font-semibold text-ink">{l.name}</td>
+								<td class="py-3 pr-3 tabular-nums text-ink-soft">{l.qty}</td>
+								<td class="py-3 pr-3 tabular-nums text-ink-soft max-[520px]:hidden">{l.rate}</td>
+								<td class="py-3 text-right font-semibold tabular-nums text-ink">{lei(l.sum)}</td>
+							</tr>
+						))}
+					</tbody>
+					<tfoot>
+						<tr class="border-t border-ink/[.15]">
+							<td class="pt-4 text-[13px] font-semibold uppercase tracking-[.1em] text-ink-muted" colspan="3">Total de plată</td>
+							<td class="pt-4 text-right text-lg font-bold tabular-nums text-primary">{lei(total)}</td>
+						</tr>
+					</tfoot>
+				</table>
+				<p class="mt-5 text-[13px] text-ink-muted">Exemplu calculat din orele și tarifele de mai sus. Stafy face aceeași adunare singur, pentru fiecare om. Cu cifrele tale: <a class="font-semibold text-primary underline underline-offset-4" href="/calculator-plata-ore">calculatorul de plată pe oră</a>.</p>
+			</div>
+			<div class="rv">
+				<h2 class="mb-6 text-[length:clamp(24px,2.6vw,32px)] font-bold leading-[1.15] tracking-[-.025em]">{n.dayTitle}</h2>
+				<ol class="space-y-5 border-l border-ink/[.12] pl-6">
+					{n.day.map(([when, what]) => (
+						<li class="relative">
+							<span class="absolute -left-[31px] top-1.5 size-2.5 rounded-full bg-primary ring-4 ring-white"></span>
+							<div class="mb-0.5 text-[13px] font-semibold uppercase tracking-[.1em] text-primary">{when}</div>
+							<p class="text-[16.5px] leading-[1.6] text-ink-soft">{what}</p>
+						</li>
+					))}
+				</ol>
+			</div>
+		</div>
+	</section>
+	<Steps />
+	<Features />
+	<Faq items={n.faq} />
+	<script type="application/ld+json" set:html={faqJsonLd} is:inline></script>
+	<section class={`${section} !py-[clamp(32px,4vw,56px)]`}>
+		<div class={wrap}>
+			<div class="rv flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-ink/[.09] pt-8">
+				<span class="text-sm font-semibold text-ink">Alte domenii:</span>
+				{others.map((o) => <a href={`/${o.slug}`} class="rounded-full border border-ink/[.1] px-4 py-2 text-sm font-medium text-ink-soft hover:border-primary hover:text-primary">{o.label}</a>)}
+				{RESOURCES.map(([href, label]) => <a href={href} class="rounded-full border border-primary/30 px-4 py-2 text-sm font-medium text-primary hover:bg-primary/[.06]">{label}</a>)}
+				<a href="/" class="ml-auto text-sm font-semibold text-primary hover:underline">Vezi pagina principală →</a>
+			</div>
+		</div>
+	</section>
+	<FinalCta client:visible />
+	<Footer />
+	<ReportModal />
+	<ContactDrawer client:idle />
+	<ContactTab />
+</Layout>

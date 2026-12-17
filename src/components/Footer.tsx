@@ -1,10 +1,12 @@
 import { COMMERCIAL_MODE, CONTACT_EMAIL, LOGIN_URL, PRIVACY_URL, SHOW_COMPANY_INFO, TERMS_URL, SHOW_PILOT_PROGRAM, UNDER_CONSTRUCTION_URL as WIP } from '../config'
+import { NICHES, RESOURCES } from '../niches'
 import Brand from './Brand'
 import { wrap } from './ui'
 
 const COLS = [
   // Section links are root-anchored ("/#…") so the footer also works on the legal pages.
-  ['Produs', [['/#how-it-works', 'Cum merge'], ['/#manager', 'Pentru tine'], ['/#features', 'Funcții'], ['/#pricing', COMMERCIAL_MODE ? 'Prețuri' : 'Cât costă'], ['/#faq', 'Întrebări frecvente'], [LOGIN_URL, 'Intră în cont']]],
+  ['Produs', [['/#how-it-works', 'Cum merge'], ['/#manager', 'Pentru tine'], ['/#features', 'Funcții'], ['/#pricing', COMMERCIAL_MODE ? 'Prețuri' : 'Cât costă'], ['/#faq', 'Întrebări frecvente'], ...RESOURCES, [LOGIN_URL, 'Intră în cont']]],
+  ['Pentru', NICHES.map((n) => [`/${n.slug}`, n.label])],
   ['Companie', [['/#final', SHOW_PILOT_PROGRAM ? 'Program pilot' : 'Încearcă gratuit'], [`mailto:${CONTACT_EMAIL}`, 'Contact']]],
   ['Legal', [[TERMS_URL, 'Termeni și condiții'], [PRIVACY_URL, 'Politica de confidențialitate'], [`${PRIVACY_URL}#cookies`, 'Politica de cookies'], ...(COMMERCIAL_MODE ? [[WIP, 'Acord de prelucrare date (DPA)']] : []), [`${PRIVACY_URL}#drepturi`, 'Drepturile tale GDPR']]],
 ] as const
@@ -16,7 +18,7 @@ export default function Footer() {
   return (
     <footer className="relative z-[2] bg-[linear-gradient(180deg,#1d2739,#141b28)] pb-8 pt-[clamp(56px,6vw,80px)] text-white">
       <div className={wrap}>
-        <div className="grid grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))] gap-x-8 gap-y-10 pb-12 max-[860px]:grid-cols-2">
+        <div className="grid grid-cols-[minmax(0,1.4fr)_repeat(4,minmax(0,1fr))] gap-x-8 gap-y-10 pb-12 max-[860px]:grid-cols-2">
           <div className="max-[860px]:col-span-full">
             <Brand href="/#top" light />
             <p className="my-4 max-w-[320px] text-[14.5px] leading-[1.6] text-white/60">

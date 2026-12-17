@@ -1,4 +1,6 @@
 export const APP_URL = import.meta.env.PUBLIC_APP_URL ?? 'https://app.stafy.ro'
+/** Umami website id (Umami Cloud, EU region). Unset = no analytics script (dev, previews). */
+export const UMAMI_ID = import.meta.env.PUBLIC_UMAMI_ID as string | undefined
 export const LOGIN_URL = `${APP_URL}/login`
 export const REGISTER_URL = `${APP_URL}/register`
 export const CONTACT_EMAIL = 'salut@stafy.ro'

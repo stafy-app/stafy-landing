@@ -4,13 +4,13 @@ import { COMMERCIAL_MODE } from '../config'
 import { Reveal, SectionHead, sectionAlt, wrap } from './ui'
 
 const FEATURES: [LucideIcon, string, string][] = [
-  [Timer, 'Pontaj din browser', 'Alegi activitatea, ora de început și ora de final, de pe telefon sau de pe laptop. Nu instalezi nimic.'],
-  [CircleDollarSign, 'Tarif per om, per activitate', 'Fiecare instructor are tariful lui. Tariful se fixează la pontaj, deci istoricul nu se schimbă.'],
+  [Timer, 'Cronometru sau pontaj manual', 'Pornești cronometrul pe o activitate sau treci ora de început și de final. Din browser sau ca aplicație instalată pe telefon.'],
+  [CircleDollarSign, 'Tarif per om, per activitate', 'Fiecare instructor are tariful lui. Tariful se fixează la pontaj, deci istoricul nu se schimbă. Îl poți schimba și doar pe un singur pontaj.'],
   [Plus, 'Bonus lunar', 'Adaugi un bonus pe instructor, iar el intră automat în total.'],
   [FileText, 'Rapoarte lunare PDF', 'Un raport pe instructor, cu orele și sumele pe activitate. Îl vezi înainte să-l descarci.'],
   [ChartPie, 'Dashboard de companie', 'Ore pe activități, top instructori și comparație cu luna trecută.'],
   [Users, 'Echipă și export CSV', 'Toți oamenii, cu orele, diferențele și brutul estimat. Cauți și exporți CSV dintr-un click.'],
-  [Pencil, 'Corecturi transparente', 'Editezi start și stop. Instructorul vede „Modificat de …”, deci nu apar discuții.'],
+  [Pencil, 'Corecturi transparente', 'Editezi start, stop sau tariful unui pontaj. Instructorul vede „Modificat de …” și „Tarif modificat”, deci nu apar discuții.'],
   [History, 'Roluri și jurnal', 'Owner, manageri și instructori, invitați pe email. Jurnalul arată cine a schimbat ce.'],
 ]
 

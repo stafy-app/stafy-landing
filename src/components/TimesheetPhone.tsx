@@ -34,14 +34,14 @@ export default function TimesheetPhone() {
 
       <div className="mt-2.5 grid grid-cols-2 gap-2">
         <div>
-          <div className={label}>Start</div>
+          <div className={label}>Început</div>
           <div className={field}>
             <Swap from={<span className="text-ink-muted">––:––</span>} to={<span className="tabular-nums">16:30</span>} delay={1.6} />
             <CalendarDays size={11} className="text-ink-soft" />
           </div>
         </div>
         <div>
-          <div className={label}>Stop</div>
+          <div className={label}>Sfârșit</div>
           <div className={field}>
             <Swap from={<span className="text-ink-muted">––:––</span>} to={<span className="tabular-nums">18:00</span>} delay={2.3} />
             <CalendarDays size={11} className="text-ink-soft" />
@@ -63,7 +63,7 @@ export default function TimesheetPhone() {
         >
           <Swap
             delay={3.3}
-            from="Salvează pontaj"
+            from="Salvează"
             to={<span className="flex items-center gap-1"><Check size={12} strokeWidth={3} /> Salvat</span>}
             className="place-items-center"
           />

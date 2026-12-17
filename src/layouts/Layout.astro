@@ -1,21 +1,25 @@
 ---
 import "../styles/global.css";
+import { UMAMI_ID } from "../config";
 
 interface Props {
 	title?: string;
 	description?: string;
 	/** Keep the page out of search results (placeholder pages, 404). Also excluded from the sitemap in astro.config.mjs. */
 	noindex?: boolean;
+	/** Path of the 1200x630 Open Graph image under public/. */
+	image?: string;
 }
 
 const {
-	title = "Stafy: finalul de lună, fără calcule de mână",
-	description = "Pontaj pe oră pentru școli și centre cu instructori. Tarife pe om și pe activitate, rapoarte PDF gata la final de lună.",
+	title = "Pontaj pe oră pentru școli și centre cu instructori | Stafy",
+	description = "Pontaj și calcul al plății pe oră pentru școli și centre cu instructori. Tarife pe om și pe activitate, raport lunar în PDF, gata la final de lună.",
 	noindex = false,
+	image = "/og.png",
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL("/og.png", Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
 const isHome = Astro.url.pathname === "/";
 // WebSite only: no Organization, no offers, no personal name (the landing is non-commercial).
 const websiteJsonLd = JSON.stringify({
@@ -54,6 +58,7 @@ const websiteJsonLd = JSON.stringify({
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImage} />
+		{UMAMI_ID && <script defer src="https://cloud.umami.is/script.js" data-website-id={UMAMI_ID} />}
 		{isHome && <script type="application/ld+json" set:html={websiteJsonLd} />}
 		<script is:inline>
 			if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");

@@ -1,16 +1,17 @@
-import { ArrowRight, LogIn, MessageCircle } from 'lucide-react'
+import { ArrowRight, ChevronDown, LogIn, MessageCircle } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { COMMERCIAL_MODE, LOGIN_URL, REGISTER_URL } from '../config'
+import { NICHES, RESOURCES } from '../niches'
 import Brand from './Brand'
 import { btnPrimary, btnQuiet } from './ui'
 import { vars } from './util'
 
 const LINKS = [
-  ['#problem', 'Problema'],
   ['#how-it-works', 'Cum merge'],
   ['#manager', 'Pentru tine'],
   ['#features', 'Funcții'],
   ['#pricing', COMMERCIAL_MODE ? 'Prețuri' : 'Cât costă'],
+  ['/calculator-plata-ore', 'Calculator'],
   ['#faq', 'Întrebări'],
 ]
 
@@ -25,7 +26,11 @@ const item = (open: boolean) =>
 
 const bar = 'absolute left-0 h-[2px] w-[22px] rounded-full bg-ink transition-[translate,rotate,opacity] duration-500 ease-soft'
 
-export default function Nav() {
+export default function Nav({ home = true }: { home?: boolean }) {
+  const root = home ? '' : '/'
+  // Section anchors need the root prefix off the home page; page paths are already absolute.
+  const to = (h: string) => (h.startsWith('/') ? h : root + h)
+  const extra = RESOURCES.filter(([h]) => h !== '/calculator-plata-ore')
   const [open, setOpen] = useState(false)
 
   // Esc closes; page scroll is locked while the panel is open; growing past the mobile breakpoint closes it.
@@ -51,14 +56,30 @@ export default function Nav() {
       className="pointer-events-none sticky top-0 z-[60] [padding-top:calc(12px+6px*var(--q))] [--m:12px] [--p:0] [--pad:20px] [--q:max(var(--p),var(--o))] [padding-inline:calc(var(--m)*var(--q))] transition-[padding] duration-300 ease-soft min-[1041px]:[padding-top:calc(16px+10px*var(--q))] min-[1041px]:[--m:24px] min-[1041px]:[--pad:28px]">
       {/* Floating pill: flat and full-width at the top, narrows into a floating pill as the page scrolls (--p, set in landing.ts); an open mobile menu forces it. */}
       <div className="pointer-events-auto relative mx-auto flex h-[56px] items-center justify-between gap-4 rounded-full border border-solid min-[1041px]:h-[64px] min-[1041px]:gap-6 transition-[background-color,border-color,box-shadow,backdrop-filter,padding] duration-300 ease-soft [max-width:calc(1680px-(1680px-clamp(1040px,100vw_-_400px,1480px))*var(--q))] [padding-inline:calc(clamp(20px,4vw,80px)*(1-var(--q))+var(--pad)*var(--q))] [background-color:rgb(255_255_255/calc(var(--q)*.42))] [border-color:rgb(30_41_59/calc(var(--q)*.07))] [box-shadow:0_18px_44px_-8px_rgb(30_41_59/calc(var(--q)*.18)),0_2px_8px_rgb(30_41_59/calc(var(--q)*.06)),inset_0_1px_0_rgb(255_255_255/calc(var(--q)*.55))] [backdrop-filter:blur(calc(var(--q)*22px))_saturate(calc(1+var(--q)*1.6))]">
-        <Brand />
-        <div className="flex [gap:calc(30px-6px*var(--p))] max-[1040px]:hidden">
+        <Brand href={home ? '#top' : '/'} />
+        <div className="flex items-center [gap:calc(18px-3px*var(--p))] min-[1240px]:[gap:calc(30px-6px*var(--p))] max-[1040px]:hidden">
+          {/* CSS-only dropdown: opens on hover and on keyboard focus. */}
+          <div className="group relative">
+            <button type="button" className={`${link} inline-flex items-center gap-1`}>
+              Pentru cine <ChevronDown size={14} className="transition-transform duration-300 group-hover:rotate-180 group-focus-within:rotate-180" />
+            </button>
+            <div className="invisible absolute left-1/2 top-full -translate-x-1/2 pt-3 opacity-0 transition-opacity duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+              <ul className="w-56 rounded-2xl border border-ink/[.07] bg-white p-2 shadow-[0_24px_48px_rgb(30_41_59/.16)]">
+                {NICHES.map((n) => (
+                  <li key={n.slug}><a href={`/${n.slug}`} className="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink-soft hover:bg-ink/[.05] hover:text-ink">{n.label}</a></li>
+                ))}
+                {extra.map(([href, label], i) => (
+                  <li key={href} className={i === 0 ? 'mt-1 border-t border-ink/[.07] pt-1' : ''}><a href={href} className="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink-soft hover:bg-ink/[.05] hover:text-ink">{label}</a></li>
+                ))}
+              </ul>
+            </div>
+          </div>
           {LINKS.map(([href, label]) => (
-            <a key={href} href={href} className={link}>{label}</a>
+            <a key={href} href={to(href)} className={link}>{label}</a>
           ))}
         </div>
         <div className="flex items-center gap-2 min-[1041px]:gap-2.5">
-          <a className={`${btnQuiet} btn-md max-[640px]:hidden`} href={LOGIN_URL}>Intră în cont</a>
+          <a className={`${btnQuiet} btn-md max-[1180px]:px-2 max-[640px]:hidden`} href={LOGIN_URL}>Intră în cont</a>
           <a className={`${btnPrimary} btn-md max-[640px]:hidden`} href={REGISTER_URL}>Creează un cont</a>
           <a className={`${btnPrimary} btn-md min-[641px]:hidden`} href={LOGIN_URL}>Intră în cont</a>
           <button
@@ -98,14 +119,25 @@ export default function Nav() {
           <ul className="divide-y divide-ink/[.07]">
             {LINKS.map(([href, label], i) => (
               <li key={href} style={vars({ '--i': i })} className={item(open)}>
-                <a href={href} className="flex items-center justify-between py-4 text-[19px] font-semibold tracking-[-.015em] text-ink active:text-primary">
+                <a href={to(href)} className="flex items-center justify-between py-4 text-[19px] font-semibold tracking-[-.015em] text-ink active:text-primary">
                   {label}
                   <ArrowRight size={18} className="text-ink-muted" />
                 </a>
               </li>
             ))}
           </ul>
-          <div style={vars({ '--i': LINKS.length })} className={`mt-5 grid gap-2.5 ${item(open)}`}>
+          <div style={vars({ '--i': LINKS.length })} className={`mt-4 border-t border-ink/[.07] pt-4 ${item(open)}`}>
+            <div className="mb-2.5 text-xs font-semibold uppercase tracking-[.14em] text-primary">Pentru cine</div>
+            <div className="flex flex-wrap gap-2">
+              {NICHES.map((n) => (
+                <a key={n.slug} href={`/${n.slug}`} className="rounded-full border border-ink/[.1] px-3.5 py-2 text-[14.5px] font-medium text-ink-soft active:text-primary">{n.label}</a>
+              ))}
+              {extra.map(([href, label]) => (
+                <a key={href} href={href} className="rounded-full border border-primary/30 px-3.5 py-2 text-[14.5px] font-medium text-primary">{label}</a>
+              ))}
+            </div>
+          </div>
+          <div style={vars({ '--i': LINKS.length + 1 })} className={`mt-5 grid gap-2.5 ${item(open)}`}>
             <a className={`${btnPrimary} btn-lg w-full`} href={REGISTER_URL}>Creează un cont</a>
             <a className={`${btnQuiet} btn-lg w-full border border-ink/[.1]`} href={LOGIN_URL}>
               <LogIn size={17} /> Intră în cont

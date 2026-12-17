@@ -1,0 +1,80 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav";
+import PayCalculator from "../components/PayCalculator";
+import Faq from "../components/Faq";
+import FinalCta from "../components/FinalCta";
+import Footer from "../components/Footer";
+import ContactDrawer from "../components/ContactDrawer";
+import ContactTab from "../components/ContactTab";
+import ReportModal from "../components/ReportModal";
+import { Halo, SectionHead, btnPrimary, btnQuiet, section, sectionAlt, wrap } from "../components/ui";
+import { REGISTER_URL } from "../config";
+
+const faq = [
+	["Cum calculez plata pe oră?", "Înmulțești orele lucrate cu tariful orar și aduni rezultatele pe fiecare activitate. De exemplu, 40 de ore la 100 de lei plus 10 ore la 160 de lei fac 4.000 + 1.600 = 5.600 de lei."],
+	["De ce am nevoie de rânduri separate pe activitate?", "Pentru că într-o școală sau un club aceeași persoană are tarife diferite: un curs de grup nu se plătește ca o oră privată sau ca o repetiție. Un singur tarif mediu ascunde diferențele și duce la greșeli."],
+	["Suma din calculator este brută sau netă?", "Este suma brută, adică ore înmulțite cu tarif. Contribuțiile și impozitele depind de tipul contractului, deci le calculezi separat."],
+	["Pot calcula plata pentru mai mulți oameni?", "Calculatorul este făcut pentru un om pe lună. Pentru o echipă, repeți calculul pentru fiecare, sau folosești Stafy, care îl face singur pentru toată echipa din orele pontate."],
+	["Se salvează undeva ce introduc?", "Nu. Calculul se face în browserul tău, iar datele nu sunt trimise nicăieri și nici păstrate. Dacă închizi pagina, valorile dispar."],
+];
+const faqJsonLd = JSON.stringify({
+	"@context": "https://schema.org",
+	"@type": "FAQPage",
+	mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+});
+---
+
+<Layout
+	image="/og/calculator-plata-ore.png"
+	title="Calculator plată pe oră: ore × tarif, total lunar | Stafy"
+	description="Calculator gratuit de plată pe oră: introdu orele și tariful pentru fiecare activitate și vezi totalul lunar. Pentru profesori, instructori și colaboratori."
+>
+	<Nav home={false} client:load />
+	<section class={`${section} !pt-[clamp(48px,6vw,84px)] !pb-[clamp(32px,4vw,56px)]`}>
+		<Halo tone="a" par={0.14} className="-right-36 -top-60" />
+		<div class={wrap}>
+			<div class="rv max-w-[760px]">
+				<h1 class="mb-6 text-balance text-[length:clamp(34px,5vw,58px)] font-bold leading-[1.05] tracking-[-.035em]">
+					Calculator de plată <em class="not-italic text-primary">pe oră</em>.
+				</h1>
+				<p class="text-pretty text-[length:clamp(17px,1.7vw,20.5px)] leading-[1.6] text-ink-soft">
+					Scrie orele și tariful pentru fiecare activitate și vezi imediat totalul lunii. Gratuit, fără cont, iar datele rămân în browserul tău.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class={`${section} !pt-0`}>
+		<div class={`${wrap} max-w-[980px]`}>
+			<PayCalculator client:load />
+		</div>
+	</section>
+
+	<section class={sectionAlt}>
+		<div class={`${wrap} grid grid-cols-2 gap-[clamp(28px,4vw,60px)] max-[900px]:grid-cols-1`}>
+			<SectionHead flush k="Cum se calculează" title="Ore × tarif, pe fiecare activitate.">
+				<p>Plata pe oră înseamnă numărul de ore lucrate înmulțit cu tariful orar. Când ai mai multe tipuri de activitate, faci calculul separat pentru fiecare și aduni rezultatele.</p>
+				<p>Exemplu: 40 de ore de curs la 100 de lei fac 4.000 de lei, 10 ore private la 160 de lei fac 1.600 de lei, iar totalul lunii este 5.600 de lei, înainte de contribuții și impozite.</p>
+			</SectionHead>
+			<SectionHead flush k="Când nu mai ajunge" title="Același calcul, pentru douăzeci de oameni.">
+				<p>Pentru un om, un calculator e suficient. Pentru o echipă, trebuie să aduni orele de la toți, să ții minte ce tarif are fiecare pe fiecare activitate și să refaci totul când cineva corectează o oră.</p>
+				<p>Stafy face acest calcul singur. Instructorii își pontează orele din telefon, tariful se aplică automat, iar la final de lună ai raportul în PDF.</p>
+				<p>Stafy este făcut pentru <a class="font-semibold text-primary underline underline-offset-4" href="/after-school">after-school</a>, <a class="font-semibold text-primary underline underline-offset-4" href="/cluburi-sportive">cluburi sportive</a>, <a class="font-semibold text-primary underline underline-offset-4" href="/scoli-de-dans">școli de dans</a>, <a class="font-semibold text-primary underline underline-offset-4" href="/meditatori">meditatori</a> și orice școală unde oamenii sunt plătiți pe oră.</p>
+				<div class="flex flex-wrap gap-3 pt-2">
+					<a class={`${btnPrimary} btn-lg`} href={REGISTER_URL}>Creează un cont</a>
+					<button class={`${btnQuiet} btn-lg`} data-open-report>Vezi cum arată un raport</button>
+					<a class={`${btnQuiet} btn-lg`} href="/stafy-vs-excel">Stafy vs Excel</a>
+				</div>
+			</SectionHead>
+		</div>
+	</section>
+
+	<Faq items={faq} />
+	<script type="application/ld+json" set:html={faqJsonLd} is:inline></script>
+	<FinalCta client:visible />
+	<Footer />
+	<ReportModal />
+	<ContactDrawer client:idle />
+	<ContactTab />
+</Layout>

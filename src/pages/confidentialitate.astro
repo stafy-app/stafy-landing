@@ -4,8 +4,8 @@ import Brand from "../components/Brand";
 import Footer from "../components/Footer";
 import { CONTACT_EMAIL, TERMS_URL } from "../config";
 
-const VERSION = "1.0";
-const EFFECTIVE_DATE = "11 noiembrie 2026";
+const VERSION = "1.1";
+const EFFECTIVE_DATE = "17 decembrie 2026";
 
 const h2 = "mt-12 mb-4 scroll-mt-24 text-[22px] font-bold tracking-[-.02em] text-ink";
 const p = "mb-4 text-pretty text-[16px] leading-[1.7] text-ink-soft";
@@ -22,6 +22,7 @@ const providers = [
 	["Resend", "trimiterea emailurilor", "UE", "https://resend.com/legal/privacy-policy"],
 	["Sentry", "raportarea erorilor", "UE", "https://sentry.io/privacy/"],
 	["Vercel", "găzduirea site-ului", "rețea globală (DPF)", "https://vercel.com/legal/privacy-policy"],
+	["Umami", "statistici de vizitare ale site-ului stafy.ro", "UE", "https://umami.is/privacy"],
 	["Cloudflare R2", "copii de siguranță criptate", "UE", "https://www.cloudflare.com/privacypolicy/"],
 	["Zoho Mail", "căsuța de email " + CONTACT_EMAIL, "UE", "https://www.zoho.com/privacy.html"],
 ];
@@ -57,14 +58,16 @@ const providers = [
 
 		<h2 id="date" class={h2}>2. Ce date prelucrăm</h2>
 		<ul class={ul}>
-			<li><span class={b}>Date de cont:</span> nume, prenume, adresă de email, parolă (păstrată exclusiv criptat, de furnizorul de autentificare), data ultimei autentificări.</li>
+			<li><span class={b}>Date de cont:</span> nume, prenume, adresă de email, parolă (păstrată exclusiv criptat, de furnizorul de autentificare), data ultimei autentificări și dacă ai parcurs turul ghidat al aplicației.</li>
 			<li><span class={b}>Date despre organizație:</span> denumirea, orașul și adresa, funcțiile din echipă. Le introduce managerul companiei.</li>
 			<li><span class={b}>Pontaje:</span> ora de început și de sfârșit a fiecărei sesiuni de lucru și tipul activității. Le introduci tu; managerul le poate corecta.</li>
 			<li><span class={b}>Tarife și sume:</span> tarifele orare, bonusurile și sumele calculate pe baza lor. Le introduce managerul companiei, nu persoana la care se referă.</li>
 			<li><span class={b}>Istoricul modificărilor:</span> cine a modificat un pontaj, un tarif sau un bonus, când și care au fost valorile înainte și după.</li>
 			<li><span class={b}>Invitații:</span> adresa de email a persoanei invitate, rolul și funcția propuse.</li>
+			<li><span class={b}>Mesaje trimise din aplicație (feedback):</span> textul mesajului, tipul lui (problemă, idee sau altceva), opțional pagina și versiunea aplicației de unde l-ai trimis, legate de contul tău.</li>
 			<li><span class={b}>Mesaje prin formularul de contact:</span> nume, email, organizație, mărimea echipei, telefon (opțional) și conținutul mesajului.</li>
 			<li><span class={b}>Abonarea la noutăți:</span> adresa de email.</li>
+			<li><span class={b}>Statistici de vizitare a site-ului stafy.ro:</span> pagina vizitată, sursa vizitei, țara, browserul, sistemul de operare și tipul dispozitivului, agregate de Umami fără cookies.</li>
 			<li><span class={b}>Date tehnice:</span> adresa IP și informații despre browser, înregistrate de furnizorii de autentificare, găzduire și raportare a erorilor în jurnalele lor tehnice.</li>
 		</ul>
 		<p class={p}>
@@ -75,8 +78,10 @@ const providers = [
 		<h2 id="scopuri" class={h2}>3. De ce prelucrăm datele și pe ce temei</h2>
 		<ul class={ul}>
 			<li><span class={b}>Funcționarea contului și a aplicației</span> (înregistrare, pontaj, calcule, rapoarte, invitații). Temei: <em>executarea contractului</em>, adică a <a class={a} href={TERMS_URL}>Termenilor și condițiilor</a> acceptate la crearea contului, art. 6 alin. (1) lit. b) GDPR.</li>
+			<li><span class={b}>Răspunsul la mesajele trimise din aplicație.</span> Temei: <em>executarea contractului</em>, art. 6 alin. (1) lit. b) GDPR. Mesajul ne ajunge pe email, iar răspunsul pleacă către adresa ta.</li>
 			<li><span class={b}>Răspunsul la mesajele trimise prin formularul de contact.</span> Temei: <em>demersuri făcute la cererea ta, înaintea unui eventual contract</em>, art. 6 alin. (1) lit. b) GDPR.</li>
 			<li><span class={b}>Trimiterea de noutăți despre Stafy pe email.</span> Temei: <em>consimțământul tău</em>, art. 6 alin. (1) lit. a) GDPR. Îl poți retrage oricând, răspunzând cu STOP la orice email primit de la noi; retragerea nu afectează ce s-a făcut înainte.</li>
+			<li><span class={b}>Statistici anonime despre folosirea site-ului stafy.ro</span>, ca să știm ce pagini sunt citite și ce merită îmbunătățit. Temei: <em>interesul legitim</em>, art. 6 alin. (1) lit. f) GDPR. Statisticile nu conțin nume sau email și nu urmăresc vizitatorii pe alte site-uri.</li>
 			<li><span class={b}>Securitate, prevenirea abuzurilor, remedierea erorilor și copiile de siguranță.</span> Temei: <em>interesul legitim</em> de a menține serviciul sigur și funcțional, art. 6 alin. (1) lit. f) GDPR.</li>
 		</ul>
 		<p class={p}>
@@ -121,6 +126,7 @@ const providers = [
 		<ul class={ul}>
 			<li><span class={b}>Datele contului</span> (profil, pontaje, tarife, bonusuri, istoric): cât timp contul există. Le poți șterge oricând din aplicație, în Setări. „Șterge contul” elimină imediat și definitiv datele tale personale. Proprietarul unei companii poate folosi „Șterge datele companiei”, care golește compania și scoate membrii din echipă; conturile lor și datele din spațiul personal rămân. Dacă nu poți folosi aplicația, ștergem datele la cererea ta, în cel mult 30 de zile.</li>
 			<li><span class={b}>Copiile de siguranță:</span> se șterg automat în cel mult 13 luni. Nu sunt folosite pentru a readuce date a căror ștergere ai cerut-o.</li>
+			<li><span class={b}>Mesajele de feedback din aplicație:</span> cât timp contul există; se șterg odată cu datele contului.</li>
 			<li><span class={b}>Mesajele din formularul de contact:</span> cel mult 24 de luni de la ultimul mesaj.</li>
 			<li><span class={b}>Adresa de email pentru noutăți:</span> până la retragerea consimțământului.</li>
 			<li><span class={b}>Jurnalele tehnice ale furnizorilor</span> (inclusiv adresa IP): conform politicilor fiecărui furnizor; în cazul Firebase, câteva săptămâni.</li>
@@ -165,11 +171,11 @@ const providers = [
 		<p class={p}>Stafy nu ia decizii automate cu efecte asupra ta și nu creează profiluri.</p>
 
 		<h2 id="cookies" class={h2}>9. Cookies și stocare în browser</h2>
-		<p class={p}>Site-ul stafy.ro nu folosește cookies și nu încarcă instrumente de analiză sau publicitate.</p>
+		<p class={p}>Site-ul stafy.ro nu folosește cookies și nu încarcă publicitate. Pentru statistici de vizitare folosim Umami (regiunea UE), care funcționează fără cookies și nu stochează nimic pe dispozitivul tău.</p>
 		<p class={p}>
 			Aplicația app.stafy.ro păstrează în browser doar informațiile strict necesare funcționării: sesiunea de autentificare, tema
-			aleasă, starea meniului lateral, modul de lucru (companie sau personal) și un mesaj temporar afișat la autentificare. Pentru
-			acestea legea nu cere acordul tău. Dacă vor fi adăugate vreodată instrumente de analiză, acordul îți va fi cerut în prealabil.
+			aleasă, starea meniului lateral, modul de lucru (companie sau personal), preferința pentru efectele sezoniere, închiderea mesajelor de sărbători și a rezumatului „Azi” și un mesaj temporar afișat la autentificare. Pentru
+			acestea legea nu cere acordul tău. Dacă vor fi adăugate instrumente care folosesc cookies sau publicitate, acordul îți va fi cerut în prealabil.
 		</p>
 
 		<h2 id="modificari" class={h2}>10. Modificări</h2>

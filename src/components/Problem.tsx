@@ -65,7 +65,7 @@ export default function Problem() {
                 ))}
                 <div className={`${ent} !grid-cols-[1fr_auto] !border-primary !bg-primary`} style={vars({ '--i': 3 })}>
                   <span className="font-semibold text-white">Raport septembrie · gata ✓</span>
-                  <span className="whitespace-nowrap font-semibold tabular-nums text-white">14.280 lei</span>
+                  <span className="whitespace-nowrap font-semibold tabular-nums text-white">32.560 lei</span>
                 </div>
               </div>
             </div>
