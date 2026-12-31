@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { REGISTER_URL } from '../config'
 import { arrow, btnQuiet, btnPrimary, Halo, Reveal, section, wrap } from './ui'
 
-export default function Hero({ children, heading, lead, note }: { children?: ReactNode; heading?: [string, string, string]; lead?: string; note?: ReactNode }) {
+export default function Hero({ children, heading, lead, note, film }: { children?: ReactNode; film?: ReactNode; heading?: [string, string, string]; lead?: string; note?: ReactNode }) {
   return (
     <section id="top" className={`${section} !pt-[clamp(48px,6vw,84px)] !pb-[clamp(60px,7vw,96px)]`}>
       <Halo tone="a" par={0.14} className="-right-36 -top-60" />
@@ -29,7 +29,8 @@ export default function Hero({ children, heading, lead, note }: { children?: Rea
               Vezi cum arată un raport <ArrowRight size={17} className={arrow} />
             </button>
           </Reveal>
-          <Reveal i={4}>
+          {film && <Reveal i={4} className="mb-[26px]">{film}</Reveal>}
+          <Reveal i={film ? 5 : 4}>
             <p className="max-w-[520px] text-[13.5px] leading-[1.6] text-ink-muted">
               {note ?? (
                 <>

@@ -98,6 +98,77 @@ document.addEventListener("click", (e) => {
 	}
 });
 
+// The film: the hero thumbnail grows into the dialog and shrinks back into it on close.
+const filmDialog = document.getElementById("film") as HTMLDialogElement | null;
+const filmButton = document.querySelector<HTMLElement>("[data-open-film]");
+if (filmDialog && filmButton) {
+	const thumb = filmButton.querySelector<HTMLElement>("[data-film-thumb]")!;
+	const preview = filmButton.querySelector<HTMLVideoElement>("[data-film-preview]")!;
+	const box = filmDialog.querySelector<HTMLElement>("[data-film-box]")!;
+	const film = box.querySelector("video")!;
+	const startPreview = () => void (!reduce && preview.play().catch(() => {}));
+	startPreview();
+
+	const grow = (closing: boolean) => {
+		const from = thumb.getBoundingClientRect();
+		const to = box.getBoundingClientRect();
+		const zoom = to.width / box.offsetWidth; // very large monitors scale the whole page
+		const side = from.width / to.width;
+		const cut = (box.offsetHeight - (box.offsetWidth * from.height) / from.width) / 2; // the thumbnail shows the middle of the vertical film
+		const small = {
+			transform: `translate(${(from.left - to.left) / zoom}px, ${(from.top - to.top) / zoom - cut * side}px) scale(${side})`,
+			clipPath: `inset(${cut}px 0px round 20px)`,
+			transformOrigin: "0 0",
+		};
+		const full = { transform: "none", clipPath: "inset(-160px round 20px)", transformOrigin: "0 0" }; // negative: keeps the shadow
+		return box.animate(closing ? [full, small] : [small, full], {
+			duration: reduce ? 0 : closing ? 380 : 620,
+			easing: closing ? "cubic-bezier(.5,0,.7,.2)" : "cubic-bezier(.2,.9,.25,1)",
+			fill: closing ? "forwards" : "none",
+		});
+	};
+	let closing: Animation | null = null;
+	const closeFilm = () => {
+		if (closing) return;
+		film.pause();
+		delete filmDialog.dataset.shown;
+		closing = grow(true);
+		closing.onfinish = () => filmDialog.close();
+	};
+
+	filmButton.addEventListener("click", (e) => {
+		if (e.ctrlKey || e.metaKey || e.shiftKey) return; // the link still opens in a new tab
+		e.preventDefault();
+		preview.pause();
+		const tall = matchMedia("(orientation: portrait)").matches;
+		const av1 = film.canPlayType('video/mp4; codecs="av01.0.08M.10"') === "probably"; // about 40% smaller, same quality
+		const src = `/video/prezentare${tall ? "-9x16" : ""}${av1 ? ".av1" : ""}.mp4`;
+		if (film.getAttribute("src") !== src) {
+			film.poster = tall ? "/video/poster-9x16.jpg" : "/video/preview.jpg";
+			film.src = src;
+		}
+		filmDialog.toggleAttribute("data-tall", tall);
+		filmDialog.showModal();
+		filmDialog.dataset.shown = "";
+		grow(false);
+		void film.play().catch(() => {}); // the controls are there if the browser refuses
+	});
+	filmDialog.addEventListener("cancel", (e) => {
+		e.preventDefault();
+		closeFilm();
+	});
+	filmDialog.addEventListener("click", (e) => {
+		if (e.target === filmDialog || (e.target as Element).closest("[data-close-film]")) closeFilm();
+	});
+	filmDialog.addEventListener("close", () => {
+		film.pause(); // also when the browser closes it by itself
+		delete filmDialog.dataset.shown;
+		closing?.cancel();
+		closing = null;
+		startPreview();
+	});
+}
+
 const tab = document.getElementById("contact-tab");
 if (tab) {
 	let pastHero = false;

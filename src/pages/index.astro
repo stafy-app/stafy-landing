@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav";
 import Hero from "../components/Hero";
 import HeroApp from "../components/HeroApp";
+import FilmDialog, { FilmButton } from "../components/Video";
 import Problem from "../components/Problem";
 import Steps from "../components/Steps";
 import Rates from "../components/Rates";
@@ -20,6 +21,7 @@ import ContactTab from "../components/ContactTab";
 <Layout>
 	<Nav client:load />
 	<Hero>
+		<FilmButton slot="film" />
 		<HeroApp client:idle />
 	</Hero>
 	<Problem />
@@ -32,6 +34,7 @@ import ContactTab from "../components/ContactTab";
 	<FinalCta client:visible />
 	<Footer />
 	<ReportModal />
+	<FilmDialog />
 	<ContactDrawer client:idle />
 	<ContactTab />
 </Layout>

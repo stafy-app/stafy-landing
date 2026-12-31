@@ -26,11 +26,12 @@ Before finishing work: `just build` and `just lint` pass clean; run `just test` 
 | `src/pages/` | `index.astro` (section order), `[niche].astro` (one page per entry of `src/niches.ts`: SEO title/description, pains, example rates, FAQ + `FAQPage` JSON-LD), `calculator-plata-ore` (client-side `PayCalculator`, nothing sent or stored) and `stafy-vs-excel` (both listed in `RESOURCES` of `src/niches.ts`, linked from the nav dropdown, footer and niche pages), `termeni`, `confidentialitate`, `404`, `under-construction` (placeholder, `noindex`, not in the sitemap) |
 | `src/layouts/Layout.astro` | Head, SEO (canonical, OG, Twitter, `WebSite` JSON-LD on `/` only), `noindex` prop, the `js` class script, Umami script (only when `PUBLIC_UMAMI_ID` is set) |
 | `src/config.ts` | `APP_URL`/`LOGIN_URL`/`REGISTER_URL`, `API_URL`, `CONTACT_EMAIL`, legal URLs and the three switches below |
-| `src/components/` | One file per section (`Hero`, `Problem`, `Steps`, `Rates`, `Manager`, `Features`, `Pricing`, `Faq`, `FinalCta`, `Footer`), plus `ui.tsx` (shared helpers), `Frames.tsx` (device chrome), `motion.ts` (`useMotionOk`, `useTweens`), `util.ts` (`vars`) |
+| `src/components/` | One file per section (`Hero`, `Video`, `Problem`, `Steps`, `Rates`, `Manager`, `Features`, `Pricing`, `Faq`, `FinalCta`, `Footer`), plus `ui.tsx` (shared helpers), `Frames.tsx` (device chrome), `motion.ts` (`useMotionOk`, `useTweens`), `util.ts` (`vars`) |
 | `src/scripts/landing.ts` | Vanilla page behaviour: scroll reveal, animated fills, counter, nav `stuck` state, parallax, report-modal trigger |
 | `src/styles/global.css` | DaisyUI `stafy` theme, tokens (`ink`, `line`, `ease-soft`...), keyframes, `.rv` reveal, `strike`, grain |
 | `src/assets/` | Demo screenshots |
 | `public/og.png`, `public/og/<niche>.png` | 1200x630 Open Graph images (home, one per niche); `Layout` `image` prop picks one |
+| `public/video/` | Product film, home page only: `FilmButton` in the hero (silent looping `preview.mp4`) opens `FilmDialog` (`Video.tsx`; opening, closing and the grow animation are in `landing.ts`). `prezentare.mp4` and, for upright screens, `prezentare-9x16.mp4` (picked in `landing.ts`) are compressed from `stafy-video/out/prezentare-landing.mp4` and `prezentare-landing-9x16.mp4`; both have the same timing and share the captions. Each exists as AV1 (`.av1.mp4`, `libsvtav1 -crf 36 -preset 5`, 10-bit; the wide one has its first 60 frames, the dust, at crf 27, joined with the concat demuxer) and as the H.264 fallback (`libx264 -crf 25 -preset veryslow -refs 4`); `landing.ts` picks what the browser plays. Replace them together with the captions, `poster-9x16.jpg` and the preview pair (`preview.mp4`, `preview.jpg`) |
 | `tests/` | vitest |
 
 ## Config switches (`src/config.ts`)
